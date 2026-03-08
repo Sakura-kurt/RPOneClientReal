@@ -8,8 +8,10 @@ const App = () => {
   return (
     <main className='App'>
       <Viewer></Viewer>
-      <SceneOptions></SceneOptions>
-      <ControlOptions></ControlOptions>
+      <div id="xr-overlay">
+        <SceneOptions></SceneOptions>
+        <ControlOptions></ControlOptions>
+      </div>
     </main>
   );
 };

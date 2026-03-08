@@ -30,7 +30,7 @@ const findModelRoot = (node, meshes) => {
   return node;
 };
 
-const Editor = () => {
+const Editor = ({ isXRPresenting = false }) => {
   const [orbitControlsEnabled, setOrbitControlsEnabled] = useState(true);
 
   const { meshes, showGrid, infinteGrid, selectedMesh, controlType, showGizmo } =
@@ -44,8 +44,8 @@ const Editor = () => {
 
   return (
     <>
-      {/* Transform gizmo for selected object */}
-      {modelRoot && (
+      {/* Transform gizmo for selected object — disabled in XR (controllers take over) */}
+      {modelRoot && !isXRPresenting && (
         <TransformControls
           onMouseUp={() => setOrbitControlsEnabled(true)}
           onMouseDown={() => setOrbitControlsEnabled(false)}
@@ -55,7 +55,7 @@ const Editor = () => {
       )}
       {/* Yellow bounding box on selected object */}
       {modelRoot && <SelectionBox mesh={modelRoot} />}
-      {orbitControlsEnabled && <OrbitControls />}
+      {orbitControlsEnabled && !isXRPresenting && <OrbitControls />}
 
       {/* Lights */}
       <ambientLight intensity={1} />

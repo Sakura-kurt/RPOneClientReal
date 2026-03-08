@@ -9,12 +9,16 @@ import OptionsSelector from "../OptionsSelector";
 import { AiOutlineDelete, AiOutlineCloudUpload, AiOutlineCheckCircle } from "react-icons/ai";
 import "./SceneMenu.scss";
 
-// Export a gltf.scene as a GLB ArrayBuffer
+// Export a gltf.scene as a GLB ArrayBuffer.
+// Clone and zero the position so the ground-snap offset applied on load
+// is not baked into the exported file.
 function exportSceneAsGLB(scene) {
+  const clone = scene.clone();
+  clone.position.set(0, 0, 0);
   return new Promise((resolve, reject) => {
     const exporter = new GLTFExporter();
     exporter.parse(
-      scene,
+      clone,
       (result) => {
         if (result instanceof ArrayBuffer) resolve(result);
         else reject(new Error("Expected binary output"));

@@ -9,12 +9,6 @@ import "./ExportMenu.scss";
 // Build the RPone Scene Assembler JSON from the current meshes
 function buildRPoneJSON(meshes, sceneName) {
   // Compute combined bounding box for the root aBound
-  const combinedBox = new Box3();
-  meshes.forEach(({ gltf }) => combinedBox.expandByObject(gltf.scene));
-  const combinedSize = combinedBox.isEmpty()
-    ? new Vector3(20, 20, 20)
-    : combinedBox.getSize(new Vector3());
-
   const children = meshes.map(({ gltf, name, sReference }) => {
     const { x: px, y: py, z: pz } = gltf.scene.position;
     const { x: qx, y: qy, z: qz, w: qw } = gltf.scene.quaternion;
@@ -45,8 +39,10 @@ function buildRPoneJSON(meshes, sceneName) {
         aRotation: [0, 0, 0, 1],
         aScale: [1, 1, 1],
       },
-      aBound: [combinedSize.x, combinedSize.y, combinedSize.z],
+      aBound: [999, 999, 999],
       aChildren: children,
+      wClass: 73,
+      twObjectIx: 0,
     },
   ];
 }

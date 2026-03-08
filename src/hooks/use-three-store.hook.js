@@ -40,14 +40,10 @@ export const useThreeStore = create((set) => ({
   },
 
   removeMesh: (id) => {
-    set((state) => {
-      const newMeshes = state.meshes.filter((m) => m.id !== id);
-      return {
-        meshes: newMeshes,
-        renderScene: newMeshes.length > 0,
-        selectedMesh: null,
-      };
-    });
+    set((state) => ({
+      meshes: state.meshes.filter((m) => m.id !== id),
+      selectedMesh: null,
+    }));
   },
 
   setMeshUpload: (id, uploadStatus, sReference = null) => {

@@ -1,0 +1,142 @@
+@use "../../scss/_variables.scss";
+@use "../../scss/_mixins.scss";
+
+section.scene-menu {
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  
+  section {
+    padding: 2rem;
+    gap: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  div.mesh-window {
+    @include mixins.webkit-scrollbar;
+    background: variables.$secondary-highlight;
+    height: 10rem;
+    width: 17.5rem;
+    overflow-y: auto;
+
+    p.mesh-empty {
+      color: variables.$primary;
+      font-size: 0.8em;
+      padding: 0.5rem;
+      opacity: 0.5;
+    }
+
+    div.model-group {
+      &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.2rem 0.25rem;
+        background: variables.$secondary;
+        font-size: 0.75em;
+        font-weight: 600;
+        color: variables.$font-light-gray;
+      }
+
+      &__name {
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      &__upload {
+        background: none;
+        border: none;
+        color: variables.$primary;
+        cursor: pointer;
+        padding: 0 0.25rem;
+        font-size: 0.9em;
+        opacity: 0.6;
+
+        &:hover:not(:disabled) { opacity: 1; color: variables.$blue-light; }
+        &:disabled { opacity: 0.3; cursor: default; }
+        &.uploaded { color: #66bb6a; opacity: 1; }
+      }
+
+      &__delete {
+        background: none;
+        border: none;
+        color: variables.$primary;
+        cursor: pointer;
+        padding: 0 0.25rem;
+        font-size: 0.9em;
+        opacity: 0.6;
+
+        &:hover { opacity: 1; color: #f44336; }
+      }
+
+      &__child {
+        @include mixins.clickable-element();
+        padding-left: 0.75rem;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25rem;
+        font-size: 0.8em;
+        cursor: pointer;
+
+        div.mesh-prefix { @include mixins.mesh-window-prefix(green) }
+        div.material-prefix { @include mixins.mesh-window-prefix(blue) }
+
+        &.selected { background: variables.$secondary; }
+      }
+    }
+  }
+
+  div.load-model-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0 0.25rem 0;
+
+    button.load-model-btn {
+      @include mixins.basic-button;
+      margin-top: 0;
+      padding: 0.2rem 0.75rem;
+      font-size: 0.8em;
+      color: variables.$font-light-gray;
+    }
+
+    p.load-error {
+      font-size: 0.75em;
+      color: #f44336;
+      margin: 0;
+    }
+  }
+
+  div.input-select {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-start;
+    align-items: center;
+    
+    span {
+      font-size: 0.8em;
+    }
+    
+    select {
+      @include mixins.custom-select;
+      min-width: 8rem;
+    }
+
+    label {
+      padding: 0.05rem;
+      width: 2.5rem;
+      height: 1.25rem;
+      border: #fff 1px solid;
+
+      &:hover {
+        opacity: 0.75;
+      }
+    }
+  }
+}

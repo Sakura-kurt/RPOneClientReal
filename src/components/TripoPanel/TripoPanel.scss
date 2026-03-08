@@ -1,0 +1,246 @@
+@use "../../scss/_variables.scss";
+@use "../../scss/_mixins.scss";
+
+section.tripo-panel {
+  width: 100%;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: variables.$primary;
+
+  h3 {
+    margin: 0;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: variables.$font-light-gray;
+  }
+
+  .tripo-panel__subtitle {
+    font-size: 0.72em;
+    opacity: 0.5;
+    margin: 0;
+  }
+
+  // Mode toggle
+  .tripo-panel__mode-toggle {
+    display: flex;
+    border: 1px solid variables.$secondary;
+
+    button {
+      flex: 1;
+      background: variables.$secondary-highlight;
+      border: none;
+      color: variables.$primary;
+      font-size: 0.78em;
+      padding: 0.3rem 0;
+      cursor: pointer;
+
+      &.active {
+        background: variables.$blue-dark;
+        color: #fff;
+      }
+
+      &:hover:not(.active):not(:disabled) {
+        background: variables.$secondary;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+    }
+  }
+
+  // Field layout
+  .tripo-panel__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    label {
+      font-size: 0.75em;
+      opacity: 0.7;
+
+      span {
+        opacity: 0.55;
+        font-size: 0.9em;
+      }
+    }
+
+    select {
+      @include mixins.custom-select;
+      width: 100%;
+    }
+  }
+
+  // Text / number inputs
+  .tripo-panel__input {
+    background: variables.$secondary-highlight;
+    border: none;
+    color: variables.$primary;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8em;
+    width: 100%;
+    box-sizing: border-box;
+
+    &::placeholder { opacity: 0.4; }
+    &:focus-visible { outline: 1px solid variables.$blue-input; }
+    &:disabled { opacity: 0.5; }
+  }
+
+  // Textarea
+  .tripo-panel__textarea {
+    background: variables.$secondary-highlight;
+    border: none;
+    color: variables.$primary;
+    padding: 0.35rem 0.5rem;
+    font-size: 0.8em;
+    resize: vertical;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+
+    &::placeholder { opacity: 0.4; }
+    &:focus-visible { outline: 1px solid variables.$blue-input; }
+    &:disabled { opacity: 0.5; }
+  }
+
+  // File input
+  .tripo-panel__file-input {
+    font-size: 0.75em;
+    color: variables.$primary;
+    cursor: pointer;
+  }
+
+  // Image preview
+  .tripo-panel__image-preview {
+    width: 100%;
+    max-height: 9rem;
+    object-fit: contain;
+    background: variables.$secondary-highlight;
+  }
+
+  // Advanced toggle button
+  .tripo-panel__advanced-toggle {
+    background: none;
+    border: none;
+    color: variables.$font-light-gray;
+    font-size: 0.75em;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    opacity: 0.7;
+
+    &:hover { opacity: 1; }
+  }
+
+  // Advanced section
+  .tripo-panel__advanced {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.5rem;
+    background: variables.$secondary-highlight;
+  }
+
+  // Checkbox row
+  .tripo-panel__checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78em;
+      cursor: pointer;
+
+      input[type="checkbox"] {
+        accent-color: variables.$blue-input;
+        cursor: pointer;
+      }
+    }
+  }
+
+  // Status row
+  .tripo-panel__status {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8em;
+
+    &--running,
+    &--queued,
+    &--uploading { color: variables.$blue-light; }
+    &--success   { color: #66bb6a; }
+    &--failed,
+    &--cancelled { color: #ef5350; }
+  }
+
+  .tripo-panel__spinner {
+    animation: spin 1s linear infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .tripo-panel__progress {
+    margin-left: auto;
+    font-size: 0.85em;
+    opacity: 0.8;
+  }
+
+  // Progress bar
+  .tripo-panel__bar {
+    height: 3px;
+    background: variables.$secondary;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .tripo-panel__bar-fill {
+    height: 100%;
+    background: variables.$blue-light;
+    transition: width 0.3s ease;
+  }
+
+  // Error
+  .tripo-panel__error {
+    font-size: 0.78em;
+    color: #ef5350;
+    margin: 0;
+  }
+
+  // Action buttons
+  .tripo-panel__actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .tripo-panel__btn {
+    flex: 1;
+    border: none;
+    padding: 0.4rem 0;
+    font-size: 0.82em;
+    cursor: pointer;
+
+    &--generate {
+      background: variables.$blue-dark;
+      color: #fff;
+
+      &:hover:not(:disabled) { background: variables.$blue-light; }
+      &:disabled { opacity: 0.45; cursor: default; }
+    }
+
+    &--reset {
+      background: variables.$secondary;
+      color: variables.$font-light-gray;
+
+      &:hover { opacity: 0.8; }
+    }
+  }
+}

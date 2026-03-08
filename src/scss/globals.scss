@@ -1,0 +1,11 @@
+@import "~normalize.css/normalize.css";
+
+*,
+body {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+main {
+  min-height: 100vh;
+}

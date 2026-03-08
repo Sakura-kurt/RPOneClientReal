@@ -1,0 +1,29 @@
+@use "../../scss/_variables.scss";
+
+header.options-selector {
+  width: 100%;
+  display: flex;
+  background-color: rgba($color: variables.$secondary, $alpha: 0.65);
+
+  button {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:first-child {
+    button {
+      border-left: none;
+    }
+  }
+
+  &--top {
+    button {
+      border-top: none;
+      font-size: 0.7em;
+      padding: 0.45rem 0.25rem;
+    }
+  }
+}

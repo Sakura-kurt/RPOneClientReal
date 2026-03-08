@@ -1,0 +1,175 @@
+@use "../../scss/_variables.scss";
+@use "../../scss/_mixins.scss";
+
+section.asset-browser {
+  width: 100%;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: variables.$primary;
+
+  h3 {
+    margin: 0;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: variables.$font-light-gray;
+  }
+
+  .asset-browser__subtitle {
+    font-size: 0.72em;
+    opacity: 0.5;
+    margin: 0;
+  }
+
+  .asset-browser__status {
+    font-size: 0.8em;
+    opacity: 0.6;
+  }
+
+  .asset-browser__error {
+    font-size: 0.8em;
+    color: #f44336;
+  }
+
+  .asset-browser__hint {
+    font-size: 0.8em;
+    opacity: 0.45;
+    padding: 0.5rem 0;
+  }
+
+  // Collection picker
+  .asset-browser__picker {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+
+    label {
+      font-size: 0.75em;
+      opacity: 0.7;
+    }
+
+    select {
+      @include mixins.custom-select;
+      width: 100%;
+    }
+
+    .asset-browser__desc {
+      font-size: 0.72em;
+      opacity: 0.55;
+      margin: 0;
+      line-height: 1.4;
+    }
+  }
+
+  // Search bar
+  .asset-browser__search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    input {
+      flex: 1;
+      background: variables.$secondary-highlight;
+      border: none;
+      color: variables.$primary;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.8em;
+
+      &::placeholder { opacity: 0.4; }
+      &:focus-visible { outline: 1px solid variables.$blue-input; }
+    }
+
+    span {
+      font-size: 0.72em;
+      opacity: 0.5;
+      white-space: nowrap;
+    }
+  }
+
+  // Asset grid
+  .asset-browser__grid {
+    @include mixins.webkit-scrollbar;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    overflow-y: auto;
+    max-height: calc(100vh - 22rem);
+  }
+
+  // Individual asset card
+  .asset-card {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: variables.$secondary-highlight;
+    padding: 0.35rem 0.5rem;
+
+    &:hover { background: variables.$secondary; }
+
+    &__thumb {
+      width: 3rem;
+      height: 3rem;
+      flex-shrink: 0;
+      background: variables.$secondary;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &__info {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    &__name {
+      font-size: 0.78em;
+      margin: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &__size {
+      font-size: 0.68em;
+      opacity: 0.45;
+      margin: 0.1rem 0 0;
+    }
+
+    &__add {
+      flex-shrink: 0;
+      width: 1.6rem;
+      height: 1.6rem;
+      border: none;
+      border-radius: 50%;
+      background: variables.$blue-dark;
+      color: #fff;
+      font-size: 1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover { background: variables.$blue-light; }
+      &:disabled { opacity: 0.5; cursor: default; }
+
+      &.loaded {
+        background: #2e7d32;
+        &:hover { background: #388e3c; }
+      }
+
+      &.loading {
+        background: variables.$secondary;
+        font-size: 0.65rem;
+      }
+    }
+  }
+}
